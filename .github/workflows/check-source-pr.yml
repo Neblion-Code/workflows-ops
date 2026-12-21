@@ -2,6 +2,7 @@ name: Validar rama de origen para Main
 
 on:
   workflow_call: # <--- Esto permite que otros repos lo llamen
+  workflow_dispatch:
 
 jobs:
   validar-origen:
@@ -14,3 +15,22 @@ jobs:
             exit 1
           fi
           echo "✅ Origen válido: develop o dev"
+name: Validar rama de origen para Main
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  validar-origen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar si viene de develop o dev
+        run: |
+          RAMA="${{ github.head_ref || github.ref_name }}"
+          if [ "$RAMA" != "develop" ] && [ "$RAMA" != "dev" ]; then
+            echo "❌ Error: Solo se permiten Pull Requests hacia main desde develop o dev (rama detectada: )."
+            exit 1
+          fi
+          echo "✅ Origen válido: $RAMA"
+
