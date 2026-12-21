@@ -13,4 +13,4 @@ jobs:
             echo "❌ Error: Solo se permiten Pull Requests hacia main desde la rama 'develop'."
             exit 1
           fi
-          echo "✅ Origen válido: develop"
+          echo "✅ Origen válido: develop o dev"
