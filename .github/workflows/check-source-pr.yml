@@ -4,6 +4,8 @@ on:
   workflow_call: # <--- Esto permite que otros repos lo llamen
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   validar-origen:
     runs-on: ubuntu-latest
@@ -20,6 +22,8 @@ name: Validar rama de origen para Main
 on:
   workflow_call:
   workflow_dispatch:
+
+permissions: {}
 
 jobs:
   validar-origen:
