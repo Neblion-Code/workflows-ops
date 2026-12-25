@@ -12,29 +12,9 @@ jobs:
     steps:
       - name: Comprobar si viene de develop
         run: |
-          if [ "${{ github.head_ref }}" != "develop" && [ "${{ github.head_ref }}" != "dev" ]; then
-            echo "❌ Error: Solo se permiten Pull Requests hacia main desde la rama 'develop'."
-            exit 1
-          fi
-          echo "✅ Origen válido: develop o dev"
-name: Validar rama de origen para Main
-
-on:
-  workflow_call:
-  workflow_dispatch:
-
-permissions: {}
-
-jobs:
-  validar-origen:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Comprobar si viene de develop o dev
-        run: |
           RAMA="${{ github.head_ref || github.ref_name }}"
-          if [ "$RAMA" != "develop" ] && [ "$RAMA" != "dev" ]; then
-            echo "❌ Error: Solo se permiten Pull Requests hacia main desde develop o dev (rama detectada: )."
+          if [ "$RAMA" != "develop" ]; then
+            echo "❌ Error: Solo se permiten Pull Requests hacia main desde 'develop' (rama detectada: $RAMA)."
             exit 1
           fi
           echo "✅ Origen válido: $RAMA"
-
